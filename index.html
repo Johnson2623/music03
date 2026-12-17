@@ -1,16 +1,43 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>聲紋 Studio · PRO ｜ Suno 音樂創作工作室</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>聲紋 Studio · PRO ｜ Suno 音樂創作工作室</title><script defer crossorigin="anonymous" integrity="sha384-9JmxkgxoKE5gP14V/eBemUAwCKh8QSb5IFEJje/JNxxh8cn9hKsIs/q5Ho+mfVau" src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/cn2t.js" onload="assess()"></script><script defer crossorigin="anonymous" integrity="sha384-Mh/hPt6f6/FyxC9q47MC2CWfdGJGX0kxu06eJ5ApIsK7IccBAQZXUQCnOdqeAmY3" src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js" onload="assess()"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101114;color:#f6f5f1;font:15px/1.6 system-ui,sans-serif}main{width:min(1080px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:74px;border-bottom:1px solid #303136}b{font-size:19px}i,a,button{color:#c6ff79}a{text-decoration:none}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-1px;margin:34px 0 2px}p,small,label,footer{color:#afb1bb}p{margin:0 0 24px}.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:20px}section{background:#1a1b20;border:1px solid #323339;border-radius:22px;padding:24px;min-width:0}h2{font-size:18px;margin:0 0 15px}em{font:14px monospace;color:#c6ff79;margin-right:10px}input,textarea,button,select{font:inherit;border-radius:10px;background:#111216;color:inherit;border:1px solid #393a42;padding:10px 12px;width:100%;min-width:0}textarea{resize:vertical;display:block}button{cursor:pointer;width:auto;background:#292b31;font-size:14px;padding:7px 13px}button:hover,a:hover{color:#c6ff79;border-color:#c6ff79}button:disabled{opacity:.5;cursor:wait}label{display:block;flex:1;min-width:0;font-size:14px;margin:13px 0 5px}input,select{color:white;margin-top:5px}#drop{position:relative;width:100%;overflow:hidden;border:1px dashed #84986d;background:#202820;padding:18px;border-radius:15px}canvas{display:block;width:100%;height:65px;margin-bottom:8px}#name{overflow-wrap:anywhere;font-size:16px}audio{width:100%;height:36px;margin-top:12px}small{display:block;margin-top:7px}hr{border:0;border-top:1px solid #35363c;margin:22px 0}.primary{background:#c6ff79;color:#131912;font-weight:bold;width:100%;padding:14px;font-size:16px;margin-top:19px}.primary:hover{background:#daffab;color:black}.tag{font:13px monospace;letter-spacing:1px;color:#c6ff79}.row+textarea{margin-top:10px}footer{padding:22px 0;font-size:13px}#styleOut{color:#d8fbb2}#msg{color:#c6ff79}@media(max-width:760px){.grid{grid-template-columns:1fr}section{padding:17px}header{font-size:13px}}
 details{border-top:1px solid #37383b;margin-top:16px;padding:12px 0}summary{cursor:pointer;color:#ccf4a3}input[type=range]{padding:0;accent-color:#bafa73}button.active{background:#c6ff79;color:#101214}#bank div,.wrap{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}#bank button{max-width:100%;overflow-wrap:anywhere}#bank input{width:72px;margin:0}small{white-space:pre-line;overflow-wrap:anywhere}.bar{display:flex;align-items:end;height:45px;gap:3px}.bar span{flex:1;background:#a0bcff;border-radius:3px}section{align-self:start}#nav{margin-bottom:20px}#nav button{font-size:13px}button{overflow-wrap:anywhere}#panel{border-radius:12px;padding:14px;background:#121419;margin-top:12px}#panel small{color:#bfccea}summary+small{margin-bottom:10px}</style>
 <main><header><b><i>▮╽▥╿▮</i>　聲紋 Studio · PRO</b><a href="index.html" download="SunoStudio.html" id="save">↓ 下載工具</a></header>
 <h1>Suno 音樂創作工作室</h1><p>分析參考曲，試聽後調整參數，再比較三種編曲方向。</p>
-<div class="wrap" id="nav"><button id="demo">▷ 試用範例</button><button id="store">儲存專案 JSON</button><button id="load">開啟專案</button><input hidden id="json" type="file" accept=".json"><button id="csv">匯出分析 CSV</button><a href="StudioPro.zip" id="zip" download>↓ 本機分軌套件</a></div><div class="grid"><section><h2><em>01</em>參考音樂</h2>
+<div class="wrap" id="nav"><button id="demo">▷ 試用範例</button><button id="store">儲存專案 JSON</button><button id="load">開啟專案</button><input hidden id="json" type="file" accept=".json"><button id="csv">匯出分析 CSV</button><a href="StudioPro.zip" id="zip" download>↓ 本機分軌套件</a></div><style>
+#lab{margin-bottom:20px;scroll-margin:12px}#lab summary{font-size:21px;font-weight:700;list-style:none;color:#c6ff79;cursor:pointer}#lab summary:after{content:'展開 ＋';float:right;font:14px system-ui}#lab details[open] summary:after{content:'收合 −'}#lab details{padding:0;margin:0;border:none}.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.line{display:grid;grid-template-columns:1fr 1.35fr 110px auto;gap:10px;align-items:center;margin:6px 0}.line span,#lab small{overflow-wrap:anywhere}.line div{max-width:240px}.line div button{padding:6px 9px}.line span{color:#bfc1cb}.line input{margin:0}.line small{margin:0}.line .warn{color:#ffb488}.line .ok,#score{color:#c6ff79}#lab button{margin:2px}#lab .section{background:#24272c;padding:8px;border-radius:10px;margin-top:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.section input,.section select{width:145px;margin:0}.section output{min-width:42px}#lab #labInfo{color:#c9d9ff}#lab .mainBtn{color:#151615;background:#c6ff79;font-weight:700}#lab fieldset{border:0;padding:0;margin:0;min-width:0}#lab textarea{margin-top:8px}#score{padding:12px;background:#101416;border-radius:8px;position:sticky;top:0;z-index:1}#lab input[type=checkbox]{width:auto;accent-color:#c6ff79}#lab .wide{grid-column:span 2}
+@media(max-width:760px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.line{grid-template-columns:1fr auto;border-bottom:1px solid #38393f;padding:8px 0}.line input{grid-column:1/-1;grid-row:2}.line small{grid-column:1}.line div{grid-column:2;grid-row:3}#lab summary{font-size:17px}#score{position:static}}
+</style>
+<section id="lab"><details id="editor"><summary>✦　進階歌詞工作室</summary>
+<small>從下方「歌詞」載入原詞，或在這裡貼上。以空行或 [Chorus] 等標記分段。點「韻」查詢句尾候選詞。原詞只在按下「套用」時更新到主畫面。</small>
+<button id="stopJob" hidden>本段後停止</button><fieldset id="controls"><textarea id="source" rows="4" placeholder="貼上參考歌詞，或直接建立空白歌曲架構"></textarea>
+<div class="wrap"><button id="bring">從主畫面載入</button><button id="parse" class="mainBtn">建立原詞對照</button><button id="blank">空白完整歌曲</button><button id="example">試用對照範例</button></div>
+<div class="settings">
+<label>歌名<input id="song" placeholder="可自動取名"></label><label>創作語言<select id="language"><option>繁體中文</option><option>台語漢字</option><option>英文</option><option>日文</option><option>韓文</option></select></label>
+<label class="wide">主題與故事<input id="story" placeholder="例：多年後在海邊重逢"></label>
+<label>指定詞（逗號分隔）<input id="include"></label><label>排除詞<input id="avoid"></label>
+<label>每段押韻<select id="scheme"><option>原韻</option><option>自由</option><option>AAAA</option><option>AABB</option><option>ABAB</option><option>ABBA</option><option>XAXA</option></select></label>
+<label>韻母 A、B<input id="sounds" value="ai, ang"></label>
+<label>演唱<select id="singer"><option value="">沿用主畫面</option><option value="male lead vocals">男聲</option><option value="female lead vocals">女聲</option><option value="male and female duet">男女對唱</option></select></label>
+<label>改寫方向<select id="intent"><option>依原曲結構改寫</option><option>故事創作新歌</option><option>強化副歌</option><option>口語潤飾</option><option>翻譯改編</option><option>古風詩詞</option><option>廣告主題曲</option></select></label>
+<label>原詞字數<select id="strict"><option>逐句比對</option><option>自由長度</option></select></label>
+<label>韻母規則<select id="near"><option>嚴格</option><option>近韻</option></select></label></div>
+<small>國語韻母由 pinyin-pro 推估，多音字請核對。近韻合併部分介音。字數不計空白與標點，英文按字母計。分數只計可驗證的格式條件。</small>
+<hr><div class="wrap" id="variants"><button>A 抒情</button><button>B 詩意</button><button>C 敘事</button></div>
+<div class="wrap"><button id="autoTitle">從副歌取名</button><button id="traditional">未鎖句轉繁體</button><button id="revert">復原上次修改</button><button id="copyPrompt">複製作詞指令</button><button id="rewrite" class="mainBtn">AI 改寫本版</button><button id="allThree">AI 生成三版</button></div>
+<small>三版各自保留修改。鎖定會保護目前版本的該句。AI 使用主畫面選定的本機模型，首次下載約 790 MB 或 1.8 GB，整首可能需數分鐘。</small>
+<small id="score"></small><small id="labInfo" role="status"></small><div id="lines"></div>
+<label>演唱標記<select id="tags"><option>段落、情緒與人聲</option><option>只加段落</option><option>純歌詞</option></select></label>
+<textarea id="preview" rows="7" readonly placeholder="Suno 歌詞預覽"></textarea>
+<div class="wrap"><button data-copy="preview">複製歌詞</button><button id="saveWords">匯出 TXT</button><button id="applyLab" class="mainBtn">套用到主畫面並產生指令 ↓</button></div>
+<small>使用頁首「儲存專案 JSON」保存三版及鎖定狀態。</small></fieldset></details></section>
+<div class="grid"><section><h2><em>01</em>參考音樂</h2>
 <input type="file" accept=".mp3,audio/mpeg" multiple id="file" hidden><button id="drop"><canvas width="900" height="130"></canvas><strong id="name">＋ 選擇或拖入 MP3 · 可多選</strong><small id="info">音訊只在你的裝置上處理</small></button>
 <audio hidden controls></audio><div id="bank"></div><div id="panel" hidden><span class="tag">ENERGY / 分段能量</span><div class="bar" id="bars"></div><small id="stats"></small></div>
 <div class="row"><label>調性推估<input id="key" placeholder="例：A minor"></label><label>拍號（手動）<input id="meter" placeholder="例：4/4"></label></div>
 <div class="row"><label>曲風建議<input id="genre" placeholder="例：Indie pop"></label><label style="flex:.48">速度 BPM<input id="tempo" type="number" min="30" max="300" placeholder="自動"></label></div>
 <div class="row"><label>人聲<select id="voice"><option value="">依歌詞安排</option><option value="female lead vocals">女聲</option><option value="male lead vocals">男聲</option><option value="male and female duet">男女對唱</option><option value="instrumental only">純音樂</option></select></label><label>情緒<select id="mood"><option value="">依歌詞推估</option><option value="bittersweet, nostalgic">懷舊感傷</option><option value="warm, romantic">溫暖浪漫</option><option value="uplifting, energetic">熱血振奮</option><option value="dreamy, atmospheric">夢幻空靈</option></select></label></div>
-<hr><div class="row"><h2 style="margin:0"><em>02</em>歌詞</h2><button id="asr" disabled>✧ AI 辨識歌詞</button></div>
+<button onclick="$('editor').open=true;$('lab').scrollIntoView()">進入歌詞工作室 ↑</button><hr><div class="row"><h2 style="margin:0"><em>02</em>歌詞</h2><button id="asr" disabled>✧ AI 辨識歌詞</button></div>
 <textarea rows="6" id="lyrics" placeholder="自動讀取內嵌歌詞，或在這裡貼上歌詞。以空行分段，可加入 [Chorus] 標記。"></textarea>
 <label>語音辨識語言<select id="lang"><option value="zh">中文</option><option value="en">英文</option><option value="ja">日文</option><option value="ko">韓文</option><option value="es">西班牙文</option><option value="fr">法文</option></select></label><small id="metrics"></small><small id="note">辨識會連網下載 Whisper tiny 模型（約 80 MB）。伴奏可能影響準確度，請核對文字。</small>
 <details id="deep"><summary>匯入分軌報告與時間軸</summary>
@@ -203,7 +230,7 @@ function download(name,data){
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('exportBtn').onclick=()=>{if(!val('styleOut'))make();if(val('styleOut'))download('Suno-'+('ABC'[tab])+'.txt','\ufeff'+val('purpose')+'\nStyles\n'+val('styleOut')+'\n\nLyrics\n'+val('words')+'\n\nExclude\n'+val('exclude')+'\nWeirdness '+val('weird')+'%\nStyle Influence '+val('style')+'%\nAudio Influence '+val('influence')+'%')}
 $('store').onclick=()=>{if(versions.length)versions[tab]=capture(fields)
-download('Studio.json',JSON.stringify({format:3,historyItems,inputs:capture(inputs),output:capture(fields),library:library.map(({file,...r})=>r),index:library.indexOf(current),tone,versions,tab}))}
+download('Studio.json',JSON.stringify({format:3,lab:{which,sheets,data:capture(keys)},historyItems,inputs:capture(inputs),output:capture(fields),library:library.map(({file,...r})=>r),index:library.indexOf(current),tone,versions,tab}))}
 $('load').onclick=()=>$('json').click()
 $('json').onchange=async e=>{
 let f=e.target.files[0];if(!f)return;e.target.value=''
@@ -211,7 +238,7 @@ try{let o=JSON.parse(await f.text())
 if(o.format!==3||!o.inputs||!o.output||!Array.isArray(o.library)||!Array.isArray(o.versions)||![0,1,2].includes(o.tab)||![0,3].includes(o.versions.length)||o.library.some(r=>!Array.isArray(r.power)||r.power.length!==32))throw Error()
 version++;audio.pause();audio.hidden=true;URL.revokeObjectURL(audio.src);samples=null;wave();$('asr').disabled=true;$('panel').hidden=true;$('apply').hidden=true;$('diff').textContent=''
 library=o.library.map(r=>({...r,file:null}));current=library[o.index];if(current)activate(current);else render()
-tone=o.tone;restore(inputs,o.inputs);historyItems=o.historyItems||[];redraw();refreshCues();meterCheck();versions=o.versions;tab=o.tab;if(versions.length)show(tab);else restore(fields,o.output);lint()
+undo=null;if(o.lab)recover(o.lab);else{sheets=[[],[],[]];which=0;restore(keys,labDefaults);draw()}tone=o.tone;restore(inputs,o.inputs);historyItems=o.historyItems||[];redraw();refreshCues();meterCheck();versions=o.versions;tab=o.tab;if(versions.length)show(tab);else restore(fields,o.output);lint()
 $('name').textContent=current?.name||'選擇 MP3';$('info').textContent='專案不含音檔，播放時請重新匯入';say('已還原專案設定。')
 }catch{say('請選擇本工具匯出的 JSON。')}}
 $('csv').onclick=()=>{if(!library.length)return say('請先匯入參考曲。')
@@ -219,8 +246,9 @@ download('tracks.csv','\ufeff檔名,曲風,BPM,調性,秒數,低頻比,權重\n'
 $('demo').onclick=()=>{if((samples||val('lyrics')||versions.length)&&!confirm('將替換目前設定及指令。繼續嗎？'))return
 restore(inputs,{genre:'Mandopop ballad',tempo:82,key:'A minor',meter:'4/4',voice:'female lead vocals',lyrics:'車站剩最後一盞燈\n你把車票折成風箏\n\n等風把你送回來\n停在那年舊站牌\n\n鐵軌長出新的青苔\n我還留著一張空白\n\n等風把你送回來\n停在那年舊站牌',purpose:'Custom',task:'創作新歌'});tone='';make()}
 let writer
-$('write').onclick=async()=>{
-let status=$('ai');$('write').disabled=true
+$('write').onclick=()=>writeAI()
+async function writeAI(request,limit,prefix=''){
+let status=request?$('labInfo'):$('ai');$('write').disabled=true
 try{let gpu=val('engine')==='gpu'&&await navigator.gpu?.requestAdapter()
 if(val('engine')==='gpu'&&!gpu){status.textContent='此裝置無法啟用 WebGPU，請改選 CPU。';return}
 if(writer&&writer.engine!==val('engine')){await writer.dispose();writer=null}
@@ -229,9 +257,9 @@ let t=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2
 t.env.allowLocalModels=false
 t.env.backends.onnx.wasm.numThreads=1;writer??=await t.pipeline('text-generation','onnx-community/Qwen2.5-'+(gpu?'1.5':'0.5')+'B-Instruct',{dtype:'q4',device:gpu?'webgpu':'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total>10000000)status.textContent='正在下載作詞模型 '+Math.floor(p.progress)+'%'}})
 writer.engine=val('engine');status.textContent='正在生成歌詞…'
-let count=0,streamer=new t.TextStreamer(writer.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:()=>{},token_callback_function:()=>{status.textContent='生成中 '+(++count)+' / '+val('length')+' tokens'}})
-let r=await writer([{role:'system',content:'你是流行音樂作詞人。只輸出歌詞，使用 [Verse]、[Chorus] 分段。預設繁體中文。'},{role:'user',content:val('task')+(val('length')==='48'?'，只寫兩句副歌':'')+'。主題及要求：'+val('theme')+'。風格：'+val('genre')+'。參考：'+(val('task')==='創作新歌'?'':val('lyrics').slice(0,1800))}],{streamer,max_new_tokens:Number(val('length')),do_sample:true,temperature:.8})
-let text=r[0].generated_text;set('draft',typeof text==='string'?text:text.at(-1).content);status.textContent='請先核對草稿。'
+let count=0,streamer=new t.TextStreamer(writer.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:()=>{},token_callback_function:()=>{status.textContent=prefix+'生成中 '+(++count)+' / '+(limit||val('length'))+' tokens'}})
+let r=await writer([{role:'system',content:request?'只輸出要求的歌詞，每行一句，不要段落標籤、注釋、字數或解釋。':'你是流行音樂作詞人。只輸出歌詞，使用 [Verse]、[Chorus] 分段。預設繁體中文。'},{role:'user',content:request||val('task')+(val('length')==='48'?'，只寫兩句副歌':'')+'。主題及要求：'+val('theme')+'。風格：'+val('genre')+'。參考：'+(val('task')==='創作新歌'?'':val('lyrics').slice(0,1800))}],{streamer,max_new_tokens:limit||Number(val('length')),do_sample:true,temperature:.8})
+let text=r[0].generated_text;if(request)return typeof text==='string'?text:text.at(-1).content;set('draft',typeof text==='string'?text:text.at(-1).content);status.textContent='請先核對草稿。'
 }catch(err){console.warn(err);status.textContent='模型無法載入。請確認 WebGPU、網路及顯示記憶體，或手寫草稿。'}finally{$('write').disabled=false}}
 $('use').onclick=()=>{if(val('draft').trim()){set('lyrics',val('task')==='延續歌詞寫下一段'?val('lyrics')+'\n\n'+val('draft'):val('draft'));make()}}
 lint()
@@ -280,4 +308,132 @@ let star=document.createElement('button');star.textContent=r.fav?'取消收藏':
 $('keep').onclick=()=>{if(!val('styleOut'))return say('請先產生指令。')
 historyItems.unshift({title:val('title')||'ABC'[tab]+' 版 '+new Date().toLocaleTimeString(),tab,data:capture(fields),score:val('rating')});redraw()}
 let historyItems=[]
+const labDefaults=capture(keysForDefaults())
+function keysForDefaults(){return ['source','song','language','story','include','avoid','scheme','sounds','singer','intent','strict','near','tags']}
+let sheets=[[],[],[]],which=0,undo=null
+const keys=['source','song','language','story','include','avoid','scheme','sounds','singer','intent','strict','near','tags']
+const sheet=()=>sheets[which],notice=t=>$('labInfo').textContent=t,clean=s=>s.replace(/[\p{P}\p{S}\s]/gu,''),size=s=>[...clean(s)].length,list=k=>val(k).split(/[,，、\s]+/).filter(Boolean)
+const remember=()=>undo=structuredClone({sheets,which,data:capture(keys)})
+function recover(o){if(!o)return;sheets=o.sheets;which=o.which;restore(keys,o.data);draw()}
+function build(source,blank=false){
+let sections=[],v=0,blocks=source.trim().replace(/\r/g,'').replace(/^(\[[^\]]+\])\s*$/gm,'\n$1').split(/\n\s*\n/).filter(Boolean)
+if(blank)blocks=['Verse 1','Pre-Chorus','Chorus','Verse 2','Bridge','Final Chorus'].map(k=>'['+k+']\n'+Array(/Bridge|Pre/.test(k)?2:4).fill('＿').join('\n'))
+for(let block of blocks){
+let rows=block.split('\n').map(s=>s.trim()).filter(Boolean),name=rows[0]?.match(/^\[([^\]]+)\]$/)?.[1]
+if(name)rows.shift()
+if(!name)name=blocks.filter(x=>x===block).length>1?'Chorus':'Verse '+(++v)
+sections.push({name,p:/chorus/i.test(name)?85:40,rows:rows.map(s=>({ref:blank?'':s,t:blank?'':s,lock:false}))})}
+if(!sections.length)return notice('請先貼上歌詞。')
+sheets=[sections,structuredClone(sections),structuredClone(sections)];which=0;draw();notice('三版已建立。直接編輯右側歌詞，或選擇 AI 改寫。')}
+const nodes=(tag,t,fn)=>{let el=document.createElement(tag);el.textContent=t;if(fn)el.onclick=fn;return el}
+const action=(t,fn)=>nodes('button',t,fn)
+const chinese=()=>val('language')==='繁體中文'
+function rhyme(t){let s=clean(t);if(!chinese()||!window.pinyinPro||!/[\u3400-\u9fff]$/.test(s))return ''
+return pinyinPro.pinyin(s.slice(-6),{pattern:'final',toneType:'none',type:'array'}).at(-1)}
+function group(r){return val('near')==='嚴格'?r:({'ian':'an','uan':'an','üan':'an','iang':'ang','uang':'ang','iao':'ao','uai':'ai','iu':'ou','ui':'ei','in':'en','ing':'eng'}[r]||r)}
+function target(r,i){if(!chinese())return ''
+let s=val('scheme');return s==='原韻'?rhyme(r.ref):s==='自由'?'':list('sounds')['AB'.indexOf(s[i%4])]||''}
+function renderSong(){
+let v=val('singer')||val('voice'),n=0
+return sheet().map(s=>{
+let a=s.rows.map(r=>r.t.trim()).filter(Boolean),tag=val('tags'),duet=v.includes('duet')
+if(tag==='純歌詞')return a.join('\n')
+let header=['['+s.name+']']
+if(tag!=='只加段落'&&a.length&&/verse|chorus|bridge|主歌|副歌|橋段/i.test(s.name)){
+if(duet)header.push(/chorus/i.test(s.name)?'[Duet]':n++%2?'[Female Vocal]':'[Male Vocal]')
+else if(v.includes('vocal'))header.push(v.startsWith('female')?'[Female Vocal]':'[Male Vocal]')
+header.push(s.p<30?'[Whispered, intimate]':s.p<55?'[Soft vocals]':s.p<80?'[Gradual build]':'[Powerful vocals, layered harmonies]')}
+return header.concat(a).join('\n')}).join('\n\n')}
+function assess(){
+let ok=0,total=0,idx=0,msg=[],lyrics=sheet().flatMap(s=>s.rows.map(r=>r.t)).join('\n')
+function test(b){total++;if(b)ok++;return b}
+for(let s of sheet())s.rows.forEach((r,i)=>{
+let el=$('check'+idx++),a=size(r.t),b=size(r.ref),want=target(r,i),end=rhyme(r.t),pass=test(a>0)
+if(b&&val('strict')==='逐句比對')pass=test(a===b)&&pass
+if(want&&window.pinyinPro)pass=test(group(end)===group(want))&&pass
+el.className=pass?'ok':'warn';el.textContent=(pass?'✓ ':'△ ')+a+(b?'/'+b:'')+' 字 '+(end||'')+(want?' → '+want:'')})
+for(let word of list('include'))if(!test(lyrics.includes(word)))msg.push('缺少「'+word+'」')
+for(let word of list('avoid'))if(!test(!lyrics.includes(word)))msg.push('請移除「'+word+'」')
+if(!window.pinyinPro&&chinese())msg.push('韻母字典未載入，暫不評韻')
+if(!chinese())msg.push('此語言不計國語押韻')
+$('score').textContent=[idx+' 句',total?'格式符合 '+ok+'/'+total+'（'+Math.round(ok/total*100)+'%）':'請建立對照',...msg].join(' · ')
+set('preview',renderSong())}
+function draw(){
+let root=$('lines'),id=0;root.replaceChildren()
+;[...$('variants').children].forEach((b,i)=>b.classList.toggle('active',which===i))
+sheet().forEach((s,j)=>{
+let d=nodes('div','');d.className='section'
+let name=nodes('input','');name.value=s.name;name.setAttribute('aria-label','段落名稱');name.oninput=()=>{s.name=name.value;assess()}
+let p=nodes('input','');p.type='range';p.value=s.p;p.setAttribute('aria-label','演唱強度');let out=nodes('output',s.p+'%');p.oninput=()=>{out.textContent=p.value+'%';s.p=+p.value;assess()}
+d.append(name,'強度',p,out,action('＋ 句',()=>{remember();s.rows.push({t:'',ref:'',lock:false});draw()}))
+sheets.forEach((other,k)=>{if(k!==which&&other[j])d.append(action('取 '+ 'ABC'[k]+' 版此段',()=>{remember();s.rows.forEach((r,i)=>{if(!r.lock&&other[j].rows[i]?.t)r.t=other[j].rows[i].t});draw()}))})
+root.append(d)
+s.rows.forEach((r,i)=>{
+let row=nodes('div',''),input=nodes('input',''),check=nodes('small',''),btns=nodes('div','')
+row.className='line';input.value=r.t;input.disabled=r.lock;input.placeholder='輸入新詞';input.setAttribute('aria-label','改寫第 '+(id+1)+' 句');input.onfocus=remember;input.oninput=()=>{r.t=input.value;assess()};check.id='check'+id++
+let ai=action('AI',()=>generate([which],j,i)),del=action('−',()=>{remember();s.rows.splice(i,1);draw()});ai.disabled=del.disabled=r.lock;del.title='移除此句'
+btns.append(action('韻',()=>tips(r,i)),action(r.lock?'🔒 解鎖':'鎖定',()=>{remember();r.lock=!r.lock;draw()}),ai,del)
+row.append(nodes('span',r.ref||'新句 '+(i+1)),input,check,btns);root.append(row)})})
+assess()}
+function promptFor(k,s,rows){return [val('language'),['抒情流行','詩意意象','故事敘述'][k],val('intent'),val('story'),val('song'),val('genre'),val('singer'),val('include')?'全曲關鍵詞 '+val('include'):'',val('avoid')?'禁止 '+val('avoid'):'',s.name+' 強度 '+s.p+'%',s.rows.some(r=>r.lock)?'已鎖定上下文，請勿重寫：'+s.rows.filter(r=>r.lock).map(r=>r.t).join('／'):'', '只寫以下 '+rows.length+' 句新歌詞，每句獨立一行，不加編號或說明。',...rows.map(r=>[r.ref||r.t||'新句',size(r.ref)&&val('strict')==='逐句比對'?size(r.ref)+'字':'',target(r,s.rows.indexOf(r))?'押 '+target(r,s.rows.indexOf(r)):''].filter(Boolean).join(' '))].filter(Boolean).join('\n')}
+const endings='等待 花開 大海 塵埃 回來 明白 離開 窗台 未來 口袋 節拍 舞台 月光 流浪 肩膀 方向 遠方 雨巷 星光 海浪 原諒 故鄉 希望 擁抱 微笑 味道 燃燒 依靠 街道 天橋 心跳 破曉 祈禱 晚安 靠岸 陪伴 溫暖 習慣 遺憾 回頭 路口 守候 溫柔 雙手 停留 黑夜 世界 告別 季節 月亮 心情 風景 安靜 天晴 約定 曾經 思念 明天 身邊 遇見 雨天 從前 夏天 誓言 眼睛 相信 初心 聲音 旅行 夢中 星空 彩虹 失蹤 清風 永恆 可能 路燈 等等 歌聲 陌生 寂寞 承諾 煙火 閃爍 日落 沉默 漂泊 故事 城市 堅持 天使 名字 心事'.split(' ')
+function tips(r,i){
+let end=target(r,i)||rhyme(r.t)
+if(!chinese()||!end||!window.pinyinPro)return notice('請先指定國語韻母或輸入中文句子。')
+let arr=endings.filter(x=>group(rhyme(x))===group(end))
+notice(end+' 韻腳參考 · '+(arr.join('、')||'詞庫尚無符合項目'))
+}
+let convert
+function trad(s){if(!window.OpenCC)return s;convert??=OpenCC.Converter({from:'cn',to:'tw'});return convert(s)}
+async function generate(ks,j,i){
+if(!sheet().length)return notice('請先建立對照或空白歌曲。')
+if($('write').disabled)return notice('已有作詞任務進行中。')
+let jobs=[]
+for(let k of ks)sheets[k].forEach((s,x)=>{
+if(j!=null&&j!==x||j==null&&val('intent')==='強化副歌'&&!/chorus|副歌/i.test(s.name))return
+let rows=s.rows.filter((r,y)=>!r.lock&&(i==null||i===y));if(rows.length)jobs.push({k,s,rows})})
+if(!jobs.length)return notice('找不到可編輯的句子，請檢查鎖定狀態或副歌標記。')
+remember();let done=0,missing=0
+$('controls').disabled=true;$('load').disabled=true;$('stopJob').hidden=false;stopJob=false
+try{for(let job of jobs){
+if(stopJob)break
+let {k,s,rows}=job
+let result=await writeAI(promptFor(k,s,rows),Math.min(550,Math.max(48,rows.length*30)),(++done)+'/'+jobs.length+' '+ 'ABC'[k]+' · '+s.name+' ')
+if(!result){if(result==='')notice('模型未產生歌詞，已保留原文。');return}
+let arr=result.split('\n').map(t=>t.trim().replace(/^\[[^\]]+\]\s*|^\d+[.、)]\s*/,'')).filter(Boolean)
+rows.forEach((r,n)=>{let line=arr[n]?.replace(/[，,、]\s*\d{1,3}\s*$/,'').replace(/[（(]\d+字[）)]$/,'').trim()
+if(!line){missing++;return}
+if(chinese()&&val('strict')==='逐句比對'&&size(r.ref)&&size(line)>size(r.ref)){
+let fit=line.split(/[，,。；！]/).find(x=>size(x)===size(r.ref));if(fit)line=fit
+}
+r.t=chinese()?trad(line):line});draw()}
+notice((stopJob?'已停止':'已完成')+' '+done+' 段。'+(missing?missing+' 句未產生，已保留原文。':'')+'請核對橘色標記，必要時按該句 AI 重寫。')
+}finally{$('controls').disabled=false;$('load').disabled=false;$('stopJob').hidden=true}}
+let stopJob=false
+$('stopJob').onclick=()=>{stopJob=true;notice('本段結束後停止。')}
+$('bring').onclick=()=>{if(!val('lyrics'))return notice('主畫面尚無歌詞。');set('source',val('lyrics'));notice('請按「建立原詞對照」。')}
+for(let k of ['parse','blank','example'])$(k).onclick=()=>{
+if(sheet().length&&!confirm('重新建立會重設三版歌詞及鎖定，確定繼續？'))return
+remember();if(k==='example'){set('source','[Verse 1]\n雨落在無人的街道\n回憶在夜裡燃燒\n\n[Chorus]\n我還留著你的外套\n卻等不到你的擁抱');set('scheme','原韻');set('language','繁體中文')}
+if(k==='blank')set('source','')
+build(val('source'),k==='blank')
+if(k==='example'){sheets[1][1].rows[0].t='月光替我披上外套';sheets[2][1].rows[0].t='列車穿過最後隧道';draw()}}
+;[...$('variants').children].forEach((b,i)=>b.onclick=()=>{which=i;draw()})
+keys.forEach(k=>$(k).oninput=assess)
+$('rewrite').onclick=()=>generate([which]);$('allThree').onclick=()=>generate([0,1,2])
+$('traditional').onclick=()=>{if(!window.OpenCC)return notice('繁體字典尚未載入，請檢查網路。');remember();sheet().forEach(s=>s.rows.forEach(r=>{if(!r.lock)r.t=trad(r.t)}));draw()}
+$('autoTitle').onclick=()=>{let name=(sheet().find(s=>/chorus|副歌/i.test(s.name))||sheet()[0])?.rows.find(r=>r.t)?.t;if(name)set('song',clean(name).slice(0,12));else notice('請先填寫歌詞。')}
+$('revert').onclick=()=>{if(undo){recover(undo);undo=null}}
+$('copyPrompt').onclick=async()=>{let t=sheet().map(s=>promptFor(which,s,s.rows.filter(r=>!r.lock))).join('\n\n');if(!t)return notice('請先建立對照。');try{await navigator.clipboard.writeText(t);notice('已複製作詞指令。')}catch{download('prompt.txt',t)}}
+$('saveWords').onclick=()=>download('Lyrics-'+ 'ABC'[which]+'.txt','\ufeff'+val('song')+'\n'+renderSong())
+$('applyLab').onclick=()=>{
+if(!sheet().some(s=>s.rows.some(r=>r.t.trim())))return notice('請先輸入歌詞。')
+if(val('mode')==='solo piano'||(!val('singer')&&val('voice')==='instrumental only'))return notice('主畫面已選純音樂，請先改為人聲模式。')
+if(versions.length&&!confirm('將替換主畫面歌詞並重新產生三版指令，繼續嗎？'))return
+set('lyrics',renderSong());if(val('singer'))set('voice',val('singer'));if(val('song'))set('title',val('song'))
+make()
+let langTag={'繁體中文':'Mandarin Chinese lyrics','台語漢字':'Taiwanese Hokkien vocals','英文':'English lyrics','日文':'Japanese lyrics','韓文':'Korean lyrics'}[val('language')]
+versions.forEach(o=>{o.styleOut+= ' '+langTag+'.';o.words=renderSong()});show(0);$('styleOut').scrollIntoView({block:'center'})}
+$('editor').ontoggle=()=>{if($('editor').open&&!val('source')&&!sheet().length)set('source',val('lyrics'))}
+draw()
 </script></html>
