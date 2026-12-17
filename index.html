@@ -1,0 +1,283 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>聲紋 Studio · PRO ｜ Suno 音樂創作工作室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f6f5f1;font:15px/1.6 system-ui,sans-serif}main{width:min(1080px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:74px;border-bottom:1px solid #303136}b{font-size:19px}i,a,button{color:#c6ff79}a{text-decoration:none}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-1px;margin:34px 0 2px}p,small,label,footer{color:#afb1bb}p{margin:0 0 24px}.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:20px}section{background:#1a1b20;border:1px solid #323339;border-radius:22px;padding:24px;min-width:0}h2{font-size:18px;margin:0 0 15px}em{font:14px monospace;color:#c6ff79;margin-right:10px}input,textarea,button,select{font:inherit;border-radius:10px;background:#111216;color:inherit;border:1px solid #393a42;padding:10px 12px;width:100%;min-width:0}textarea{resize:vertical;display:block}button{cursor:pointer;width:auto;background:#292b31;font-size:14px;padding:7px 13px}button:hover,a:hover{color:#c6ff79;border-color:#c6ff79}button:disabled{opacity:.5;cursor:wait}label{display:block;flex:1;min-width:0;font-size:14px;margin:13px 0 5px}input,select{color:white;margin-top:5px}#drop{position:relative;width:100%;overflow:hidden;border:1px dashed #84986d;background:#202820;padding:18px;border-radius:15px}canvas{display:block;width:100%;height:65px;margin-bottom:8px}#name{overflow-wrap:anywhere;font-size:16px}audio{width:100%;height:36px;margin-top:12px}small{display:block;margin-top:7px}hr{border:0;border-top:1px solid #35363c;margin:22px 0}.primary{background:#c6ff79;color:#131912;font-weight:bold;width:100%;padding:14px;font-size:16px;margin-top:19px}.primary:hover{background:#daffab;color:black}.tag{font:13px monospace;letter-spacing:1px;color:#c6ff79}.row+textarea{margin-top:10px}footer{padding:22px 0;font-size:13px}#styleOut{color:#d8fbb2}#msg{color:#c6ff79}@media(max-width:760px){.grid{grid-template-columns:1fr}section{padding:17px}header{font-size:13px}}
+details{border-top:1px solid #37383b;margin-top:16px;padding:12px 0}summary{cursor:pointer;color:#ccf4a3}input[type=range]{padding:0;accent-color:#bafa73}button.active{background:#c6ff79;color:#101214}#bank div,.wrap{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}#bank button{max-width:100%;overflow-wrap:anywhere}#bank input{width:72px;margin:0}small{white-space:pre-line;overflow-wrap:anywhere}.bar{display:flex;align-items:end;height:45px;gap:3px}.bar span{flex:1;background:#a0bcff;border-radius:3px}section{align-self:start}#nav{margin-bottom:20px}#nav button{font-size:13px}button{overflow-wrap:anywhere}#panel{border-radius:12px;padding:14px;background:#121419;margin-top:12px}#panel small{color:#bfccea}summary+small{margin-bottom:10px}</style>
+<main><header><b><i>▮╽▥╿▮</i>　聲紋 Studio · PRO</b><a href="index.html" download="SunoStudio.html" id="save">↓ 下載工具</a></header>
+<h1>Suno 音樂創作工作室</h1><p>分析參考曲，試聽後調整參數，再比較三種編曲方向。</p>
+<div class="wrap" id="nav"><button id="demo">▷ 試用範例</button><button id="store">儲存專案 JSON</button><button id="load">開啟專案</button><input hidden id="json" type="file" accept=".json"><button id="csv">匯出分析 CSV</button><a href="StudioPro.zip" id="zip" download>↓ 本機分軌套件</a></div><div class="grid"><section><h2><em>01</em>參考音樂</h2>
+<input type="file" accept=".mp3,audio/mpeg" multiple id="file" hidden><button id="drop"><canvas width="900" height="130"></canvas><strong id="name">＋ 選擇或拖入 MP3 · 可多選</strong><small id="info">音訊只在你的裝置上處理</small></button>
+<audio hidden controls></audio><div id="bank"></div><div id="panel" hidden><span class="tag">ENERGY / 分段能量</span><div class="bar" id="bars"></div><small id="stats"></small></div>
+<div class="row"><label>調性推估<input id="key" placeholder="例：A minor"></label><label>拍號（手動）<input id="meter" placeholder="例：4/4"></label></div>
+<div class="row"><label>曲風建議<input id="genre" placeholder="例：Indie pop"></label><label style="flex:.48">速度 BPM<input id="tempo" type="number" min="30" max="300" placeholder="自動"></label></div>
+<div class="row"><label>人聲<select id="voice"><option value="">依歌詞安排</option><option value="female lead vocals">女聲</option><option value="male lead vocals">男聲</option><option value="male and female duet">男女對唱</option><option value="instrumental only">純音樂</option></select></label><label>情緒<select id="mood"><option value="">依歌詞推估</option><option value="bittersweet, nostalgic">懷舊感傷</option><option value="warm, romantic">溫暖浪漫</option><option value="uplifting, energetic">熱血振奮</option><option value="dreamy, atmospheric">夢幻空靈</option></select></label></div>
+<hr><div class="row"><h2 style="margin:0"><em>02</em>歌詞</h2><button id="asr" disabled>✧ AI 辨識歌詞</button></div>
+<textarea rows="6" id="lyrics" placeholder="自動讀取內嵌歌詞，或在這裡貼上歌詞。以空行分段，可加入 [Chorus] 標記。"></textarea>
+<label>語音辨識語言<select id="lang"><option value="zh">中文</option><option value="en">英文</option><option value="ja">日文</option><option value="ko">韓文</option><option value="es">西班牙文</option><option value="fr">法文</option></select></label><small id="metrics"></small><small id="note">辨識會連網下載 Whisper tiny 模型（約 80 MB）。伴奏可能影響準確度，請核對文字。</small>
+<details id="deep"><summary>匯入分軌報告與時間軸</summary>
+<small>選擇本機套件產生的 analysis.json、lyrics.lrc 或 TXT。可一次多選，請使用同一首歌的檔案。</small>
+<input id="report" type="file" multiple accept=".json,.lrc,.txt">
+<small id="reportMsg" role="status"></small>
+<label>分析摘要與編曲提示（可修改）<textarea id="instrument" rows="3"></textarea></label>
+<label>同步歌詞（LRC）<textarea id="timed" rows="3"></textarea></label>
+<div id="cue" style="max-height:160px;overflow:auto"></div>
+<button id="adopt">匯入歌詞並套用分析</button> <button id="lrc">匯出 LRC</button></details>
+<details><summary>AI 作詞與改寫</summary><small>本機 Qwen2.5 作詞。WebGPU 下載約 1.8 GB，無 GPU 時使用 CPU 小模型（約 790 MB），速度較慢，建議電腦有 12 GB 以上記憶體。只在按下生成時載入。</small><input id="theme" placeholder="主題、語言、韻腳或故事"><select id="task"><option>創作新歌</option><option>保留每行字數改寫</option><option>延續歌詞寫下一段</option><option>編排男女對唱</option></select><select id="engine"><option value="cpu">CPU 相容模式</option><option value="gpu">WebGPU 進階模式</option></select><label>生成長度<select id="length"><option value="48">短句試寫（48 tokens）</option><option value="200">一段歌詞（200 tokens）</option><option value="550">多段歌詞（550 tokens）</option></select></label><button id="write">生成草稿</button><small id="ai"></small><textarea rows="5" id="draft" placeholder="也可以在此手寫草稿"></textarea><button id="use">用草稿替換歌詞</button></details>
+<details open><summary>回匯生成曲 · 與目前設定比較</summary><small>先匯入參考曲或填入 BPM，再選取 Suno 生成的 MP3。以速度、調性與頻段差異提供修正建議。</small><input type="file" accept=".mp3" id="result"><small id="diff"></small><button id="apply" hidden>套用修正並重新生成</button></details>
+</section><section><div class="row"><h2 style="margin:0"><em>03</em>Suno 創作指令</h2><button id="reset">重設</button></div>
+<div class="row"><label>改編方向<select id="mode"><option value="">保留原曲風</option><option value="unplugged acoustic folk, fingerpicked guitar">不插電民謠</option><option value="cinematic orchestral score, soaring strings">電影交響</option><option value="EDM, festival house, synth drops">電子舞曲</option><option value="lo-fi hip hop, dusty samples">Lo-Fi</option><option value="jazz trio, swing, walking bass">爵士三重奏</option><option value="solo piano">鋼琴獨奏</option><option value="live arena rock, electric guitars">現場搖滾</option></select></label><label>Suno 用途<select id="purpose"><option>Custom</option><option>Cover</option><option>Extend</option><option>Replace Section</option><option>Add Vocals</option><option>Add Instrumentals</option></select></label></div>
+<label>補充編曲方向<input id="extra" placeholder="例：木吉他開場，副歌加入弦樂"></label>
+<button class="primary" id="make">✦　產生 A / B / C 三版指令</button><small id="msg" role="status">可匯入音樂，或自行填入曲風與歌詞。</small><div class="wrap" id="tabs"><button class="active">A 原風格</button><button>B 流行版</button><button>C 融合版</button></div>
+<div class="row"><span class="tag">STYLES / 曲風指令</span><button data-copy="styleOut">複製曲風</button></div>
+<textarea id="styleOut" rows="6" placeholder="產生後，將這段指令貼入 Suno 自訂模式的 Styles 欄位。"></textarea>
+<small id="lint"></small><br><div class="row"><span class="tag">EXCLUDE / 排除風格</span><button data-copy="exclude">複製排除</button></div><textarea id="exclude" rows="2"></textarea>
+<details open><summary>進階參數建議</summary><small>手動填入 Suno，Audio Influence 僅適用於支援參考音訊的模式。</small><label>Weirdness <output id="weirdVal"></output><input id="weird" type="range" value="20"></label><label>Style Influence <output id="styleVal"></output><input id="style" type="range" value="90"></label><label>Audio Influence <output id="influenceVal"></output><input id="influence" type="range" value="85"></label></details><div class="row"><span class="tag">LYRICS / 歌詞段落</span><button data-copy="words">複製歌詞</button></div>
+<textarea id="words" rows="8" placeholder="這裡會保留原文並整理段落，內容可以直接修改。"></textarea>
+<button id="exportBtn" style="width:100%;margin-top:16px">↓　匯出目前版本 .txt</button>
+<details open><summary>版本紀錄與收藏</summary><small>記錄目前輸出，離開前請儲存專案 JSON。</small><div class="row"><input id="title" placeholder="版本名稱"><select style="width:100px" id="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><button style="min-width:80px" id="keep">記錄</button></div><div id="history"></div></details></section></div>
+<footer>曲風優先採用 MP3 標籤，若無標籤則依節拍與頻段能量粗估。請確認有權使用匯入的音樂及歌詞。</footer></main>
+<script>
+const $=id=>document.getElementById(id),audio=document.querySelector('audio'),ctx=document.querySelector('canvas').getContext('2d')
+if(location.protocol==='file:')$('save').hidden=true
+function wave(x){
+ctx.clearRect(0,0,900,130);ctx.fillStyle='#c6ff79'
+for(let i=0;i<150;i++){let h=0;if(x){let n=x.length/150;for(let j=Math.floor(i*n);j<(i+1)*n;j+=Math.ceil(n/500))h=Math.max(h,Math.abs(x[j]))}else h=(.4+.3*Math.sin(i*.18)+.25*Math.cos(i*.49))*(.7+.3*Math.sin(i*5))
+h=Math.min(1,Math.abs(h))*58+2;ctx.fillRect(i*6,65-h,3,h*2)}}
+wave()
+function tags(a){
+let s=(i,n)=>String.fromCharCode(...a.slice(i,i+n)),r={},v=a[3]
+if(s(0,3)!=='ID3'||![3,4].includes(v))return r
+for(let i=10;i+10<a.length;){let k=s(i,4),n=a.slice(i+4,i+8).reduce((t,b)=>t*(v===4?128:256)+b,0);i+=10;if(!n||i+n>a.length)break
+if(['TCON','USLT'].includes(k)){let e=a[i],j=i+1,w=e===1||e===2?2:1
+if(k==='USLT'){j+=3;while(j<i+n&&(a[j]||w===2&&a[j+1]))j+=w;j+=w}
+r[k]=new TextDecoder(['windows-1252','utf-16le','utf-16be','utf-8'][e]).decode(a.slice(j,i+n)).replaceAll('\0','').trim()}
+i+=n}return r}
+function analyze(x){
+let env=[],low=0,high=0,total=0,l=0,prev=0,last=0
+for(let i=0;i+160<=x.length;i+=160){let power=0
+for(let j=i;j<i+160;j++){let y=x[j];l+=.065*(y-l);low+=l*l;high+=(y-prev)**2;prev=y;power+=y*y}
+total+=power;let z=Math.sqrt(power);env.push(Math.max(0,z-last));last=z}
+if(total<.001)throw Error()
+let best=0,bpm=''
+for(let d=33;d<=90;d++){let t=0;for(let i=d;i<env.length;i++)t+=env[i]*(env[i-d]+.45*(env[i-d-1]||0)+.45*(env[i-d+1]||0))
+for(let i=d*2;i<env.length;i++)t+=.65*env[i]*(env[i-d*2]+.5*(env[i-d*2-1]||0)+.5*(env[i-d*2+1]||0));if(t>best){best=t;bpm=Math.round(6000/d)}}
+let bass=low/total>.32,bright=high/total>.14
+return [bpm,bass?(bpm>=115?'Electronic dance pop':'Hip hop / R&B'):bright?(bpm>=125?'Pop rock':'Indie pop'):bpm>100?'Soft pop':'Acoustic ballad',(bass?'deep, rounded bass':'balanced low end')+', '+(bright?'crisp high frequencies':'warm, soft top end')]}
+let samples,tone='',model,version=0
+async function read(f,existing){
+if(!f)return
+set('instrument','');set('timed','');$('metrics').textContent='';refreshCues();$('reportMsg').textContent='';versions=[];set('exclude','');let id=++version
+audio.pause();URL.revokeObjectURL(audio.src);audio.hidden=true;samples=null;tone='';$('asr').disabled=true
+for(let k of ['genre','tempo','lyrics','words','styleOut'])$(k).value=''
+$('name').textContent=f.name;$('info').textContent='分析中…';wave()
+try{
+if(!/\.mp3$/i.test(f.name)||f.size>60e6)throw Error()
+let buf=await f.arrayBuffer(),t=tags(new Uint8Array(buf)),a=await new OfflineAudioContext(1,1,16000).decodeAudioData(buf)
+if(id!==version)return
+let x=a.getChannelData(0),[b,g,c]=analyze(x);samples=x;tone=c;wave(x)
+$('tempo').value=b;$('genre').value=t.TCON||g;$('lyrics').value=t.USLT||''
+$('info').textContent=Math.floor(a.duration/60)+':'+String(Math.floor(a.duration%60)).padStart(2,'0')+' · '+(t.TCON?'內嵌曲風':'曲風推估')+' · '+(t.USLT?'已讀取歌詞':'無內嵌歌詞')+' · 點擊換歌'
+audio.src=URL.createObjectURL(f);audio.hidden=false;$('asr').disabled=false;activate(existing||register(f,x,b,g,c,t));make()
+}catch{if(id===version)$('info').textContent='請換用可播放、有聲音的 MP3（60 MB 以內）'}}
+$('drop').onclick=()=>$('file').click();$('file').onchange=e=>{batch([...e.target.files]);e.target.value=''}
+$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();batch([...e.dataTransfer.files])}
+$('asr').onclick=async()=>{
+let id=version,old=$('lyrics').value
+if(old&&!confirm('用辨識結果取代目前歌詞？'))return
+$('asr').disabled=true;$('note').textContent='正在載入模型，首次下載可能需要幾分鐘…'
+try{
+let lib=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js')
+lib.env.allowLocalModels=false;lib.env.backends.onnx.wasm.numThreads=1
+model??=await lib.pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{dtype:'q8'})
+if(id!==version)return
+$('note').textContent='本機辨識中，請保持頁面開啟…'
+let r=await model(samples,{chunk_length_s:25,stride_length_s:4,return_timestamps:true,task:'transcribe',language:val('lang')||'zh'})
+if(id!==version)return
+let result=r.chunks?.map(c=>c.text.trim()).join('\n')||r.text
+if(!result.trim())throw Error()
+if(old===$('lyrics').value||confirm('歌詞已修改，仍要套用辨識結果嗎？')){$('lyrics').value=result;set('timed',(r.chunks||[]).map(c=>{let sec=c.timestamp?.[0]||0;return '['+String(Math.floor(sec/60)).padStart(2,'0')+':'+(sec%60).toFixed(2).padStart(5,'0')+'] '+c.text.trim()}).join('\n'));refreshCues();make()}
+$('note').textContent='辨識完成，請核對歌詞及分段。'
+}catch(err){console.warn(err);if(id===version)$('note').textContent='辨識失敗，請檢查網路、改用新版 Chrome 或手動貼上歌詞。'}
+finally{if(id===version)$('asr').disabled=false}}
+function base(){
+let [g,b,v,m,e,y]=['genre','tempo','voice','mood','extra','lyrics'].map(k=>$(k).value.trim())
+if(!g&&!b&&!y&&!e)return $('msg').textContent='請先匯入 MP3 或填寫創作內容。'
+if(!$('tempo').checkValidity())return $('tempo').reportValidity()
+if(v==='instrumental only')y=''
+let parts=y?y.split(/\n\s*\n/):[],repeat=parts.find(p=>parts.indexOf(p)!==parts.lastIndexOf(p)),num=0
+$('words').value=/^\s*\[[^\]]+\]/m.test(y)?y:parts.map(p=>(p===repeat?'[Chorus]':'[Verse '+(++num)+']')+'\n'+p).join('\n\n')
+if(y&&v.includes('duet')&&!/\[(Male|Female|Duet)/i.test(y)){
+let idx=0
+$('words').value=val('words').replace(/^\[(Verse[^\]]*|Chorus[^\]]*|Bridge[^\]]*)\]/gim,(all,part)=>all+'\n'+(/chorus/i.test(part)?'[Duet]':idx++%2?'[Female Vocal]':'[Male Vocal]'))
+}
+let mood=m||(/淚|泪|離開|孤獨|失去|想念|再見|goodbye|alone|tears/i.test(y)?'melancholic and intimate':/愛|爱|擁抱|心動|love|kiss/i.test(y)?'tender and romantic':/夢想|飛翔|自由|勇敢|rise|freedom/i.test(y)?'hopeful and uplifting':b>=115?'energetic and rhythmic':'reflective and gentle')
+let arr=/rock|搖滾/i.test(g)?'layered electric guitars, live drums':/dance|electro|電子/i.test(g)?'pulsing synths, four-on-the-floor kick':/hip hop|r&b/i.test(g)?'syncopated drums, Rhodes chords':/ballad|抒情/i.test(g)?'fingerpicked guitar, piano, swelling strings':'layered keys, melodic bass, restrained percussion'
+$('styleOut').value=[g||'Contemporary pop',b&&b+' BPM',tone,mood,v||(y?'expressive lead vocals':''),
+y&&y.split(/\n/).some(s=>s.length>26)?'rhythmic, conversational phrasing':y?'clear phrasing with space between lines':'',e||arr,v==='instrumental only'?'recurring melodic motif, dynamic instrumental build':'sparse opening, gradual build to a wide, memorable chorus, soft outro'].filter(Boolean).join(', ')+'.'
+$('msg').textContent='指令已更新。'+(!y&&v!=='instrumental only'?'加入歌詞後可重新產生。':'可直接修改下方文字。')}
+$('make').onclick=()=>make();$('reset').onclick=()=>location.reload()
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{let t=$(btn.dataset.copy);if(!t.value)return $('msg').textContent='目前沒有可複製的內容。'
+try{await navigator.clipboard.writeText(t.value);$('msg').textContent='已複製到剪貼簿。'}catch{t.select();$('msg').textContent='已選取文字，請手動複製。'}})
+const val=k=>$(k).value,set=(k,v)=>$(k).value=v??'',say=t=>$('msg').textContent=t
+const ranges=['weird','style','influence'],fields=['styleOut','words','exclude',...ranges],inputs=['lang','instrument','timed','title','rating','genre','tempo','key','meter','voice','mood','lyrics','theme','draft','task','extra','mode','purpose']
+let library=[],current=null,versions=[],tab=0,fix=''
+if(location.protocol==='file:')$('zip').hidden=true
+function profile(x){
+let bins=Array(12).fill(0),power=[],bass=0,high=0,total=0,l=0,prev=0
+for(let i=0;i<32;i++){let a=Math.floor(x.length*i/32),b=Math.floor(x.length*(i+1)/32),p=0
+for(let j=a;j<b;j+=1){let y=x[j];l+=.065*(y-l);bass+=l*l;high+=(y-prev)**2;prev=y;p+=y*y}power.push(Math.sqrt(p/(b-a)));total+=p}
+for(let i=0;i+4096<x.length;i+=Math.max(8000,Math.floor(x.length/100))){
+let scores=[]
+for(let m=36;m<84;m++){
+let f=2*Math.cos(2*Math.PI*440*2**((m-69)/12)/16000),a=0,b=0
+for(let j=i;j<i+4096;j++){let z=x[j]+f*a-b;b=a;a=z}
+scores.push(Math.sqrt(Math.max(0,a*a+b*b-f*a*b)))}
+let max=Math.max(...scores);if(max) scores.forEach((v,k)=>bins[k%12]+=(v/max)**2)
+}
+let ranks=[]
+for(let [type,w] of [['major',[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88]],['minor',[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17]]]){
+let mean=w.reduce((a,b)=>a+b)/12,norm=Math.hypot(...w.map(v=>v-mean))
+'C C# D Eb E F F# G Ab A Bb B'.split(' ').forEach((note,i)=>ranks.push([w.reduce((a,v,j)=>a+(v-mean)*bins[(j+i)%12],0)/norm,note+' '+type]))}
+ranks.sort((a,b)=>b[0]-a[0])
+return {key:bins.filter(v=>v>Math.max(...bins)*.08).length>=3?ranks[0][1]:'',power,bass:bass/total,high:high/total,duration:x.length/16000}}
+function register(f,x,b,g,c,t){let r={file:f,name:f.name,b,g:t.TCON||g,c,w:50,...profile(x)};library.push(r);return r}
+function activate(r){
+current=r;set('key',r.key);$('panel').hidden=false;$('bars').replaceChildren()
+let peak=Math.max(...r.power)
+for(let p of r.power){let el=document.createElement('span');el.style.height=Math.max(3,p/peak*100)+'%';$('bars').append(el)}
+$('stats').textContent='能量峰值約 '+Math.round((r.power.indexOf(peak)+.5)*r.duration/32)+' 秒 · 低頻能量 '+Math.round(r.bass*100)+'% · '+(r.high>.14?'明亮':'柔和')+'\n'+(r.key?'調性僅供參考':'調性資料不足')+' · '+(r.b>=115?'建議嘗試節奏吉他、俐落短句':'建議嘗試鋼琴、舒展長句')
+$('apply').hidden=true;$('diff').textContent='';render()}
+function render(){
+let box=$('bank');box.replaceChildren()
+if(!library.length)return
+let hint=document.createElement('small');hint.textContent='點歌名切換參考曲，會替換目前歌詞。數字為融合權重（0–100）。';box.append(hint)
+library.forEach(r=>{let d=document.createElement('div'),btn=document.createElement('button'),w=document.createElement('input')
+btn.textContent=r.name+' · '+(r.b||'?')+' BPM';btn.disabled=!r.file;btn.className=r===current?'active':'';btn.onclick=()=>read(r.file,r)
+w.type='number';w.min=0;w.max=100;w.value=r.w;w.setAttribute('aria-label','權重');w.onchange=()=>w.value=r.w=Math.max(0,Math.min(100,+w.value));d.append(btn,w);box.append(d)})
+if(library.length>1){let btn=document.createElement('button');btn.textContent='融合曲風與速度';btn.onclick=()=>{
+let a=library.filter(r=>r.w).sort((x,y)=>y.w-x.w);if(!a.length)return say('請至少設定一個正權重。')
+let timed=a.filter(r=>r.b)
+set('genre',[...new Set(a.map(r=>r.g))].join(' blended with '));set('tempo',timed.length?Math.round(timed.reduce((s,r)=>s+r.w*r.b,0)/timed.reduce((s,r)=>s+r.w,0)):'');set('key',a[0].key);tone=a[0].c;set('mode','');make();say('依權重排序曲風、加權速度，採最高權重調性及音色。保留目前歌詞。')};box.append(btn)}}
+async function batch(files){
+if(!files.length)return
+let failed=[]
+for(let f of files){let n=library.length;await read(f);if(library.length===n)failed.push(f.name)}
+if(failed.length){say('無法解析：'+failed.join('、'));if(!samples){current=null;$('panel').hidden=true;render()}}}
+const capture=keys=>Object.fromEntries(keys.map(k=>[k,val(k)])),restore=(keys,obj)=>keys.forEach(k=>set(k,obj[k]))
+function lint(){
+let s=val('styleOut'),bad=val('exclude').split(',').map(x=>x.trim()).filter(x=>x&&s.toLowerCase().split(',').some(y=>y.trim().toLowerCase()===x.toLowerCase()))
+$('lint').textContent=s.length+' 字元'+(bad.length?' · 排除項目衝突 '+bad.join(', '):'')+(val('words').split('\n').some(x=>x.length>55)?' · 部分歌詞較長，建議分行':'')
+ranges.forEach(k=>$(k+'Val').textContent=val(k)+'%')}
+fields.forEach(k=>$(k).oninput=lint)
+function show(i){tab=i;restore(fields,versions[i]);[...$('tabs').children].forEach((el,j)=>el.classList.toggle('active',j===i));lint()}
+;[...$('tabs').children].forEach((el,i)=>el.onclick=()=>{if(!versions.length)make();if(versions.length){versions[tab]=capture(fields);show(i)}})
+function make(){
+meterCheck();
+if(!['genre','tempo','lyrics','extra','mode','instrument'].some(k=>val(k).trim()))return say('請先匯入音樂或填寫創作內容。')
+if(!$('tempo').checkValidity())return $('tempo').reportValidity()
+let g=val('genre'),mode=val('mode'),voice=val('voice'),extra=val('extra'),solo=mode==='solo piano',inst=solo||voice==='instrumental only'
+if(mode||!g)set('genre',mode||'Contemporary pop')
+if(solo)set('voice','instrumental only')
+if(mode&&!extra)set('extra',solo?'expressive rubato, natural room ambience':'cohesive arrangement, contrasting dynamics')
+base();set('genre',g);set('voice',voice);set('extra',extra)
+let purpose={Cover:'reinterpret the melody with fresh textures',Extend:'continue seamlessly from the last measure', 'Replace Section':'match the surrounding dynamics and phrasing','Add Vocals':'fit vocal accents to the existing groove','Add Instrumentals':'leave room for the existing vocal'}[val('purpose')]
+if(inst&&val('purpose')==='Add Vocals')purpose=''
+let common=[val('styleOut').replace(/\.$/,'') ,val('key'),val('meter'),purpose,solo?'':val('instrument')].filter(Boolean).join(', ')
+let params=[[20,90,85],[35,80,55],[62,65,40]]
+versions=params.map(([weird,style,influence],i)=>({
+styleOut:common+['. Preserve the original pulse and dynamics.','. Radio-ready mix, concise intro, memorable hook in the first eight bars, layered final refrain.',solo?'. Blend modern classical and jazz harmonies, shifting piano accents.':'. Blend in neo-soul harmonies and cinematic textures, syncopated accents, unexpected breakdown.'][i],
+words:inst?'':val('words'),exclude:(inst?'vocals, choir, ':'')+(solo?'drums, guitars, synths, ':'')+['clipping, muddy mix','long intro, harsh distortion','generic loops, flat dynamics'][i],weird,style,influence}))
+show(0);say('已產生三版。切換可保留編輯，重新產生會覆寫三版。'+(inst?' 純音樂已移除歌詞。':''))}
+$('result').onchange=async e=>{
+let f=e.target.files[0];if(!f)return;e.target.value='';$('apply').hidden=true
+let out=$('diff');out.textContent='比較中…'
+try{
+if(f.size>60e6)throw Error()
+let a=await new OfflineAudioContext(1,1,16000).decodeAudioData(await f.arrayBuffer()),x=a.getChannelData(0),[b]=analyze(x),r=profile(x),tips=[],lines=[f.name+' · '+(b||'?')+' BPM · '+(r.key||'調性未定')]
+if(b&&+val('tempo')){let d=b-val('tempo');lines.push('速度差 '+(d>0?'+':'')+d+' BPM');if(Math.abs(d)>2)tips.push('lock the pulse at '+val('tempo')+' BPM, avoid tempo drift')}
+if(r.key&&val('key')&&r.key!==val('key'))tips.push('maintain '+val('key')+' throughout')
+if(current){let d=r.bass-current.bass;lines.push('低頻佔比差 '+Math.round(d*100)+' 個百分點');if(Math.abs(d)>.05)tips.push(d>0?'reduce sub-bass':'reinforce bass fundamentals');if(Math.abs(r.high-current.high)>.05)tips.push(r.high>current.high?'soften the high end':'add airy treble')}
+fix=tips.join(', ');out.textContent=lines.join('\n')+'\n'+(fix||'未找到明顯偏差，請搭配聽感判斷。');$('apply').hidden=!fix
+}catch{out.textContent='無法分析，請選擇 60 MB 內的有效音訊。'}}
+$('apply').onclick=()=>{let i=tab;set('extra',[val('extra'),fix].filter(Boolean).join(', '));make();show(i);$('apply').hidden=true}
+function download(name,data){
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('exportBtn').onclick=()=>{if(!val('styleOut'))make();if(val('styleOut'))download('Suno-'+('ABC'[tab])+'.txt','\ufeff'+val('purpose')+'\nStyles\n'+val('styleOut')+'\n\nLyrics\n'+val('words')+'\n\nExclude\n'+val('exclude')+'\nWeirdness '+val('weird')+'%\nStyle Influence '+val('style')+'%\nAudio Influence '+val('influence')+'%')}
+$('store').onclick=()=>{if(versions.length)versions[tab]=capture(fields)
+download('Studio.json',JSON.stringify({format:3,historyItems,inputs:capture(inputs),output:capture(fields),library:library.map(({file,...r})=>r),index:library.indexOf(current),tone,versions,tab}))}
+$('load').onclick=()=>$('json').click()
+$('json').onchange=async e=>{
+let f=e.target.files[0];if(!f)return;e.target.value=''
+try{let o=JSON.parse(await f.text())
+if(o.format!==3||!o.inputs||!o.output||!Array.isArray(o.library)||!Array.isArray(o.versions)||![0,1,2].includes(o.tab)||![0,3].includes(o.versions.length)||o.library.some(r=>!Array.isArray(r.power)||r.power.length!==32))throw Error()
+version++;audio.pause();audio.hidden=true;URL.revokeObjectURL(audio.src);samples=null;wave();$('asr').disabled=true;$('panel').hidden=true;$('apply').hidden=true;$('diff').textContent=''
+library=o.library.map(r=>({...r,file:null}));current=library[o.index];if(current)activate(current);else render()
+tone=o.tone;restore(inputs,o.inputs);historyItems=o.historyItems||[];redraw();refreshCues();meterCheck();versions=o.versions;tab=o.tab;if(versions.length)show(tab);else restore(fields,o.output);lint()
+$('name').textContent=current?.name||'選擇 MP3';$('info').textContent='專案不含音檔，播放時請重新匯入';say('已還原專案設定。')
+}catch{say('請選擇本工具匯出的 JSON。')}}
+$('csv').onclick=()=>{if(!library.length)return say('請先匯入參考曲。')
+download('tracks.csv','\ufeff檔名,曲風,BPM,調性,秒數,低頻比,權重\n'+library.map(r=>[r.name,r.g,r.b,r.key,r.duration,r.bass,r.w].map(v=>'"'+String(v).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\n'))}
+$('demo').onclick=()=>{if((samples||val('lyrics')||versions.length)&&!confirm('將替換目前設定及指令。繼續嗎？'))return
+restore(inputs,{genre:'Mandopop ballad',tempo:82,key:'A minor',meter:'4/4',voice:'female lead vocals',lyrics:'車站剩最後一盞燈\n你把車票折成風箏\n\n等風把你送回來\n停在那年舊站牌\n\n鐵軌長出新的青苔\n我還留著一張空白\n\n等風把你送回來\n停在那年舊站牌',purpose:'Custom',task:'創作新歌'});tone='';make()}
+let writer
+$('write').onclick=async()=>{
+let status=$('ai');$('write').disabled=true
+try{let gpu=val('engine')==='gpu'&&await navigator.gpu?.requestAdapter()
+if(val('engine')==='gpu'&&!gpu){status.textContent='此裝置無法啟用 WebGPU，請改選 CPU。';return}
+if(writer&&writer.engine!==val('engine')){await writer.dispose();writer=null}
+status.textContent='正在載入本機作詞模型…'
+let t=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js')
+t.env.allowLocalModels=false
+t.env.backends.onnx.wasm.numThreads=1;writer??=await t.pipeline('text-generation','onnx-community/Qwen2.5-'+(gpu?'1.5':'0.5')+'B-Instruct',{dtype:'q4',device:gpu?'webgpu':'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total>10000000)status.textContent='正在下載作詞模型 '+Math.floor(p.progress)+'%'}})
+writer.engine=val('engine');status.textContent='正在生成歌詞…'
+let count=0,streamer=new t.TextStreamer(writer.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:()=>{},token_callback_function:()=>{status.textContent='生成中 '+(++count)+' / '+val('length')+' tokens'}})
+let r=await writer([{role:'system',content:'你是流行音樂作詞人。只輸出歌詞，使用 [Verse]、[Chorus] 分段。預設繁體中文。'},{role:'user',content:val('task')+(val('length')==='48'?'，只寫兩句副歌':'')+'。主題及要求：'+val('theme')+'。風格：'+val('genre')+'。參考：'+(val('task')==='創作新歌'?'':val('lyrics').slice(0,1800))}],{streamer,max_new_tokens:Number(val('length')),do_sample:true,temperature:.8})
+let text=r[0].generated_text;set('draft',typeof text==='string'?text:text.at(-1).content);status.textContent='請先核對草稿。'
+}catch(err){console.warn(err);status.textContent='模型無法載入。請確認 WebGPU、網路及顯示記憶體，或手寫草稿。'}finally{$('write').disabled=false}}
+$('use').onclick=()=>{if(val('draft').trim()){set('lyrics',val('task')==='延續歌詞寫下一段'?val('lyrics')+'\n\n'+val('draft'):val('draft'));make()}}
+lint()
+function refreshCues(){
+$('cue').replaceChildren()
+for(let [,m,s,t] of val('timed').matchAll(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/gm)){
+let b=document.createElement('button');b.textContent=m+':'+s+' '+t;b.style.display='block'
+b.onclick=()=>{if(audio.hidden)return $('reportMsg').textContent='請先載入對應音訊。';audio.currentTime=Number(m)*60+Number(s);audio.play()};$('cue').append(b)}}
+$('timed').oninput=refreshCues
+$('report').onchange=async e=>{
+let fs=[...e.target.files];e.target.value=''
+try{
+let report=fs.find(f=>/\.json$/i.test(f.name)),lines=fs.find(f=>/\.lrc$/i.test(f.name))||fs.find(f=>/\.txt$/i.test(f.name))
+let summary=[]
+if(report){
+let r=JSON.parse(await report.text())
+if(!Array.isArray(r.chords_2s)||!Array.isArray(r.energy_8s))throw Error()
+if(current&&r.track&&current.name!==r.track&&!confirm('報告來自 '+r.track+'，與目前檔名不同。仍要套用嗎？'))return
+let stems=['vocals','guitar','bass','drums','piano','other'].filter(k=>r[k+'_rms']>0).sort((a,b)=>r[b+'_rms']-r[a+'_rms'])
+let notes=r.chords_2s.filter((v,i,a)=>v!=='N'&&a[i-1]!==v).slice(0,8)
+let peak=r.energy_8s.length<3?null:r.energy_8s.slice().sort((a,b)=>b.rms-a.rms)[0]
+let instruments=stems.filter(k=>!['vocals','other'].includes(k)&&r[k+'_rms']>r[stems[0]+'_rms']*.12)
+if(!notes.length)summary.push('無可靠和弦，已略過。');summary.push('各軌強度排序（RMS） '+stems.join(' › '),'高能量區起點（秒） '+r.energy_8s.filter(s=>s.energy==='high').map(s=>s.start).join('、'))
+if(r.vocal_pitch_10_90_percentiles)summary.push('人聲音高推估 '+r.vocal_pitch_10_90_percentiles.join(' – '))
+set('instrument',[instruments.length?'feature '+instruments.join(', '):'',notes.length?'opening chord ideas '+notes.join(' – '):'',peak?'dynamic peak near '+peak.start+'s':''].filter(Boolean).join('. '))
+}
+if(lines){set('timed',await lines.text());refreshCues();summary.push('已載入歌詞。點選時間可跳轉播放。')}
+$('reportMsg').textContent=summary.join('\n')
+}catch{$('reportMsg').textContent='請核對報告格式及檔案內容。'}}
+$('adopt').onclick=()=>{
+if(!val('instrument')&&!val('timed'))return $('reportMsg').textContent='尚無可套用的內容。';if(val('timed').trim()&&(!val('lyrics')||confirm('用匯入的歌詞替換原文？')))set('lyrics',val('timed').replace(/^\[[\d:.]+\]/gm,'').trim())
+make();$('reportMsg').textContent+='\n已更新指令。'}
+$('lrc').onclick=()=>{if(val('timed'))download('lyrics.lrc',val('timed'))}
+function meterCheck(){
+let lines=val('lyrics').split('\n').filter(l=>l.trim()&&!/^\[/.test(l)),ends={}
+for(let line of lines){let end=line.match(/[a-z]+(?=\W*$)|[\u3400-\u9fff](?=[\s，。？！]*$)/gi)?.at(-1);if(end)ends[end]=(ends[end]||0)+1}
+$('metrics').textContent=lines.length?'逐行字數（不含標點） '+lines.map(l=>[...l.replace(/[\p{P}\s]/gu,'')].length).join(' · ')+'\n重複句尾 '+(Object.keys(ends).filter(k=>ends[k]>1).join('、')||'無'):''
+}
+$('lyrics').oninput=meterCheck
+function redraw(){
+let box=$('history');box.replaceChildren()
+historyItems.forEach((r,i)=>{let b=document.createElement('button');b.textContent=(r.fav?'★ ':'')+r.title+' · '+r.score+' 分';b.onclick=()=>{if(!confirm('還原此版本的指令、歌詞及參數？'))return
+if(!versions.length)versions=[r.data,r.data,r.data].map(x=>({...x}));else versions[tab]=capture(fields)
+versions[r.tab]=r.data;show(r.tab);set('title',r.title);set('rating',r.score);say('已還原輸出，來源設定維持原狀。')}
+let star=document.createElement('button');star.textContent=r.fav?'取消收藏':'☆ 收藏';star.onclick=()=>{r.fav=!r.fav;redraw()};let d=document.createElement('div');d.className='wrap';d.append(b,star);box.append(d)})}
+$('keep').onclick=()=>{if(!val('styleOut'))return say('請先產生指令。')
+historyItems.unshift({title:val('title')||'ABC'[tab]+' 版 '+new Date().toLocaleTimeString(),tab,data:capture(fields),score:val('rating')});redraw()}
+let historyItems=[]
+</script></html>
